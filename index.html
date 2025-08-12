@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Censo Eléctrico | Registro de consumo energético</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fas fa-bolt text-3xl mr-3"></i>
+                    <h1 class="text-2xl md:text-3xl font-bold">Censo Eléctrico</h1>
+                </div>
+                <nav class="flex space-x-1 md:space-x-6">
+                    <a href="#inicio" class="px-3 py-2 rounded hover:bg-white hover:bg-opacity-20 transition-all">Inicio</a>
+                    <a href="#registro" class="px-3 py-2 rounded hover:bg-white hover:bg-opacity-20 transition-all">Registro</a>
+                    <a href="#estadisticas" class="px-3 py-2 rounded hover:bg-white hover:bg-opacity-20 transition-all">Estadísticas</a>
+                    <a href="#acerca" class="px-3 py-2 rounded hover:bg-white hover:bg-opacity-20 transition-all">Acerca de</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="gradient-bg text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Calcula tu Consumo Eléctrico</h2>
+                    <p class="text-xl mb-8">Puedes registrar 
+                        el consumo eléctrico de tu hogar, comercio o industria.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#registro" class="bg-white text-blue-600 hover:bg-gray-100 font-bold py-3 px-6 rounded-lg text-center transition-all">
+                            <i class="fas fa-pencil-alt mr-2"></i>Registrar ahora
+                        </a>
+                        <a href="https://github.com/tu-usuario/censo-electrico" target="_blank" class="bg-transparent border-2 border-white hover:bg-white hover:bg-opacity-20 font-bold py-3 px-6 rounded-lg text-center transition-all">
+                            <i class="fab fa-github mr-2"></i>Ver en GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2933/2933245.png" alt="Ilustración energía" class="w-64 h-64 md:w-80 md:h-80 object-contain">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="registro" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Registro de Consumo Eléctrico</h2>
+            
+            <!-- Tabs -->
+            <div class="max-w-3xl mx-auto mb-8">
+                <div class="flex flex-wrap border-b border-gray-200">
+                    <button class="tab-btn active px-6 py-3 font-medium text-blue-600 border-b-2 border-blue-600" data-tab="hogar">
+                        <i class="fas fa-home mr-2"></i>Hogar
+                    </button>
+                    <button class="tab-btn px-6 py-3 font-medium text-gray-500 hover:text-gray-700" data-tab="comercio">
+                        <i class="fas fa-store mr-2"></i>Comercio
+                    </button>
+                    <button class="tab-btn px-6 py-3 font-medium text-gray-500 hover:text-gray-700" data-tab="industria">
+                        <i class="fas fa-industry mr-2"></i>Industria
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Tab Contents -->
+            <div class="max-w-4xl mx-auto">
+                <!-- Hogar Tab -->
+                <div id="hogar" class="tab-content active">
+                    <form id="form-hogar" class="bg-gray-50 p-6 rounded-lg shadow-md">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="direccion-hogar">Dirección</label>
+                                <input type="text" id="direccion-hogar" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="ciudad-hogar">Ciudad</label>
+                                <input type="text" id="ciudad-hogar" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="consumo-hogar">Consumo mensual (kWh)</label>
+                                <input type="number" id="consumo-hogar" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="habitantes-hogar">Número de habitantes</label>
+                                <input type="number" id="habitantes-hogar" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-gray-700 mb-2" for="electrodomesticos-hogar">Electrodomésticos principales</label>
+                                <textarea id="electrodomesticos-hogar" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" rows="3" placeholder="Ej: Refrigerador, TV, Lavadora, etc."></textarea>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-gray-700 mb-2">¿Tiene paneles solares?</label>
+                                <div class="flex space-x-4">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="paneles-hogar" value="si" class="h-4 w-4 text-blue-600">
+                                        <span class="ml-2">Sí</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="paneles-hogar" value="no" checked class="h-4 w-4 text-blue-600">
+                                        <span class="ml-2">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8 text-center">
+                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-all">
+                                <i class="fas fa-save mr-2"></i>Guardar Registro
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Comercio Tab -->
+                <div id="comercio" class="tab-content">
+                    <form id="form-comercio" class="bg-gray-50 p-6 rounded-lg shadow-md">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="nombre-comercio">Nombre del comercio</label>
+                                <input type="text" id="nombre-comercio" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="rubro-comercio">Rubro</label>
+                                <select id="rubro-comercio" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                                    <option value="">Seleccione un rubro</option>
+                                    <option value="alimentos">Alimentos</option>
+                                    <option value="ropa">Ropa</option>
+                                    <option value="electronica">Electrónica</option>
+                                    <option value="servicios">Servicios</option>
+                                    <option value="otros">Otros</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="direccion-comercio">Dirección</label>
+                                <input type="text" id="direccion-comercio" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="ciudad-comercio">Ciudad</label>
+                                <input type="text" id="ciudad-comercio" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="consumo-comercio">Consumo mensual (kWh)</label>
+                                <input type="number" id="consumo-comercio" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="empleados-comercio">Número de empleados</label>
+                                <input type="number" id="empleados-comercio" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-gray-700 mb-2" for="equipos-comercio">Equipos principales</label>
+                                <textarea id="equipos-comercio" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" rows="3" placeholder="Ej: Refrigeradores comerciales, Aires acondicionados, etc."></textarea>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-gray-700 mb-2">Horario de funcionamiento</label>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-gray-700 mb-1" for="apertura-comercio">Apertura</label>
+                                        <input type="time" id="apertura-comercio" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 mb-1" for="cierre-comercio">Cierre</label>
+                                        <input type="time" id="cierre-comercio" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8 text-center">
+                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-all">
+                                <i class="fas fa-save mr-2"></i>Guardar Registro
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Industria Tab -->
+                <div id="industria" class="tab-content">
+                    <form id="form-industria" class="bg-gray-50 p-6 rounded-lg shadow-md">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="nombre-industria">Nombre de la industria</label>
+                                <input type="text" id="nombre-industria" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="sector-industria">Sector industrial</label>
+                                <select id="sector-industria" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                                    <option value="">Seleccione un sector</option>
+                                    <option value="manufactura">Manufactura</option>
+                                    <option value="alimentos">Alimentos</option>
+                                    <option value="textil">Textil</option>
+                                    <option value="quimica">Química</option>
+                                    <option value="metalurgica">Metalúrgica</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="direccion-industria">Dirección</label>
+                                <input type="text" id="direccion-industria" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="ciudad-industria">Ciudad</label>
+                                <input type="text" id="ciudad-industria" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="consumo-industria">Consumo mensual (kWh)</label>
+                                <input type="number" id="consumo-industria" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="empleados-industria">Número de empleados</label>
+                                <input type="number" id="empleados-industria" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-gray-700 mb-2" for="procesos-industria">Procesos industriales principales</label>
+                                <textarea id="procesos-industria" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" rows="3" placeholder="Ej: Fundición, Refrigeración industrial, etc."></textarea>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-gray-700 mb-2">Turnos de trabajo</label>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="turnos-industria" value="matutino" class="h-4 w-4 text-blue-600">
+                                            <span class="ml-2">Matutino</span>
+                                        </label>
+                                    </div>
+                                    <div>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="turnos-industria" value="vespertino" class="h-4 w-4 text-blue-600">
+                                            <span class="ml-2">Vespertino</span>
+                                        </label>
+                                    </div>
+                                    <div>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="turnos-industria" value="nocturno" class="h-4 w-4 text-blue-600">
+                                            <span class="ml-2">Nocturno</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-gray-700 mb-2">¿Tiene generación propia de energía?</label>
+                                <div class="flex space-x-4">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="generacion-industria" value="si" class="h-4 w-4 text-blue-600">
+                                        <span class="ml-2">Sí</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="generacion-industria" value="no" checked class="h-4 w-4 text-blue-600">
+                                        <span class="ml-2">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8 text-center">
+                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-all">
+                                <i class="fas fa-save mr-2"></i>Guardar Registro
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="estadisticas" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Estadísticas del Censo</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center card-hover transition-all">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-home text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Hogares</h3>
+                    <p class="text-3xl font-bold text-gray-800 mb-2" id="total-hogares">0</p>
+                    <p class="text-gray-600">registrados</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center card-hover transition-all">
+                    <div class="text-green-600 mb-4">
+                        <i class="fas fa-store text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Comercios</h3>
+                    <p class="text-3xl font-bold text-gray-800 mb-2" id="total-comercios">0</p>
+                    <p class="text-gray-600">registrados</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center card-hover transition-all">
+                    <div class="text-purple-600 mb-4">
+                        <i class="fas fa-industry text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Industrias</h3>
+                    <p class="text-3xl font-bold text-gray-800 mb-2" id="total-industrias">0</p>
+                    <p class="text-gray-600">registradas</p>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                <h3 class="text-xl font-bold mb-6 text-gray-800">Distribución por Sector</h3>
+                <div class="chart-container">
+                    <canvas id="sectorChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-6 text-gray-800">Consumo Promedio (kWh/mes)</h3>
+                    <div class="chart-container">
+                        <canvas id="consumoChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-6 text-gray-800">Últimos Registros</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="py-2 px-4 text-left">Tipo</th>
+                                    <th class="py-2 px-4 text-left">Ubicación</th>
+                                    <th class="py-2 px-4 text-right">Consumo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ultimos-registros" class="divide-y divide-gray-200">
+                                <!-- Datos se llenarán con JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="acerca" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Acerca del Censo Eléctrico</h2>
+                
+                <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                    <div class="flex flex-col md:flex-row items-center mb-8">
+                        <div class="md:w-1/3 mb-6 md:mb-0 flex justify-center">
+                            <i class="fas fa-bolt text-8xl text-blue-600"></i>
+                        </div>
+                        <div class="md:w-2/3 md:pl-8">
+                            <h3 class="text-2xl font-bold mb-4 text-gray-800">Objetivo del Proyecto</h3>
+                            <p class="text-gray-700 mb-4">
+                                El Censo Eléctrico Nacional tiene como objetivo recopilar información detallada sobre los patrones de consumo eléctrico en hogares, comercios e industrias del país, para identificar oportunidades de mejora en la eficiencia energética y planificar el desarrollo de la infraestructura eléctrica nacional.
+                            </p>
+                            <p class="text-gray-700">
+                                Esta aplicación web de código abierto permite a cualquier ciudadano contribuir con datos reales de consumo, ayudando a crear un mapa energético más preciso y actualizado.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-8">
+                        <h3 class="text-2xl font-bold mb-6 text-center text-gray-800">Cómo Contribuir</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 text-center card-hover transition-all">
+                                <div class="text-blue-600 mb-3">
+                                    <i class="fas fa-user-plus text-3xl"></i>
+                                </div>
+                                <h4 class="font-bold mb-2">1. Registra tu consumo</h4>
+                                <p class="text-gray-600 text-sm">
+                                    Completa el formulario correspondiente a tu tipo de establecimiento con los datos de tu consumo eléctrico mensual.
+                                </p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 text-center card-hover transition-all">
+                                <div class="text-green-600 mb-3">
+                                    <i class="fas fa-share-alt text-3xl"></i>
+                                </div>
+                                <h4 class="font-bold mb-2">2. Comparte la iniciativa</h4>
+                                <p class="text-gray-600 text-sm">
+                                    Difunde esta aplicación entre tus conocidos para aumentar la base de datos y mejorar la precisión del censo.
+                                </p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 text-center card-hover transition-all">
+                                <div class="text-purple-600 mb-3">
+                                    <i class="fab fa-github text-3xl"></i>
+                                </div>
+                                <h4 class="font-bold mb-2">3. Contribuye al código</h4>
+                                <p class="text-gray-600 text-sm">
+                                    Este es un proyecto de código abierto. Si eres desarrollador, puedes contribuir mejorando la aplicación.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-8 mt-8 text-center">
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">Repositorio en GitHub</h3>
+                        <p class="text-gray-700 mb-6">
+                            El código fuente de esta aplicación está disponible públicamente para su revisión, mejora y replicación.
+                        </p>
+                        <a href="https://github.com/tu-usuario/censo-electrico" target="_blank" class="inline-flex items-center bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 px-6 rounded-lg transition-all">
+                            <i class="fab fa-github mr-2"></i> Ver en GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <i class="fas fa-bolt text-2xl mr-2 text-blue-400"></i>
+                        <span class="text-xl font-bold">Censo Eléctrico</span>
+                    </div>
+                    <p class="text-gray-400 mt-2">Registro Nacional de Consumo Energético</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-all">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-all">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-all">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="https://github.com/tu-usuario/censo-electrico" target="_blank" class="text-gray-400 hover:text-white transition-all">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2023 Censo Eléctrico. Todos los derechos reservados.</p>
+                <p class="mt-2">Aplicación de código abierto bajo licencia MIT.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all buttons and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Form submission
+            const forms = ['form-hogar', 'form-comercio', 'form-industria'];
+            forms.forEach(formId => {
+                document.getElementById(formId).addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Registro guardado exitosamente. Gracias por contribuir al censo eléctrico.');
+                    updateStatistics();
+                    this.reset();
+                });
+            });
+            
+            // Initialize charts
+            initializeCharts();
+            updateStatistics();
+        });
+        
+        // Sample data for charts
+        function initializeCharts() {
+            // Sector Distribution Chart
+            const sectorCtx = document.getElementById('sectorChart').getContext('2d');
+            const sectorChart = new Chart(sectorCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Hogares', 'Comercios', 'Industrias'],
+                    datasets: [{
+                        data: [45, 30, 25],
+                        backgroundColor: [
+                            '#3B82F6',
+                            '#10B981',
+                            '#8B5CF6'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+            
+            // Average Consumption Chart
+            const consumoCtx = document.getElementById('consumoChart').getContext('2d');
+            const consumoChart = new Chart(consumoCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Hogares', 'Comercios', 'Industrias'],
+                    datasets: [{
+                        label: 'Consumo Promedio (kWh/mes)',
+                        data: [350, 1200, 8500],
+                        backgroundColor: [
+                            '#3B82F6',
+                            '#10B981',
+                            '#8B5CF6'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Update statistics with sample data
+        function updateStatistics() {
+            // Update counters
+            document.getElementById('total-hogares').textContent = '1,245';
+            document.getElementById('total-comercios').textContent = '876';
+            document.getElementById('total-industrias').textContent = '342';
+            
+            // Update recent registrations
+            const registros = [
+                { tipo: 'Hogar', ubicacion: 'Santiago, RM', consumo: '320 kWh' },
+                { tipo: 'Comercio', ubicacion: 'Valparaíso, V', consumo: '1,150 kWh' },
+                { tipo: 'Industria', ubicacion: 'Concepción, VIII', consumo: '7,800 kWh' },
+                { tipo: 'Hogar', ubicacion: 'La Serena, IV', consumo: '280 kWh' },
+                { tipo: 'Comercio', ubicacion: 'Antofagasta, II', consumo: '950 kWh' }
+            ];
+            
+            const tbody = document.getElementById('ultimos-registros');
+            tbody.innerHTML = '';
+            
+            registros.forEach(registro => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="py-2 px-4">${registro.tipo}</td>
+                    <td class="py-2 px-4">${registro.ubicacion}</td>
+                    <td class="py-2 px-4 text-right">${registro.consumo}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
